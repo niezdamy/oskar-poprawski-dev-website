@@ -6,6 +6,7 @@ import HeroSection from './components/HeroSection.vue'
 import MedtechSection from './components/MedtechSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
+import JustBreadSection from './components/JustBreadSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
@@ -13,6 +14,7 @@ const { t, locale } = useI18n()
 
 // Keep <html lang>, the tab title and the meta description in step with the chosen language.
 watchEffect(() => {
+  if (typeof document === 'undefined') return
   document.documentElement.lang = locale.value
   document.title = t('meta.title')
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
@@ -27,6 +29,7 @@ watchEffect(() => {
     <MedtechSection />
     <ServicesSection />
     <ExperienceSection />
+    <JustBreadSection />
     <ContactSection />
   </main>
   <SiteFooter />

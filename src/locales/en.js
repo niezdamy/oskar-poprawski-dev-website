@@ -81,19 +81,24 @@ export default {
     title: 'Experience',
     timeline: [
       {
-        period: 'Today',
+        period: '2022–now',
         org: 'Infermedica',
         text: 'Infrastructure and delivery for an AI healthtech platform used by healthcare providers.',
       },
       {
-        period: 'Earlier',
+        period: '2021–2022',
+        org: 'Rocksoft',
+        text: 'DevOps engineering at a software house building products for clients.',
+      },
+      {
+        period: '2019–2021',
         org: 'CardioCube',
         text: 'Medtech startup building voice-assistant software for cardiac patients.',
       },
       {
-        period: '2013–2017',
+        period: '2015–2019',
         org: 'ING Tech Poland',
-        text: 'Senior DevOps Engineer in banking technology: more than four years of delivery at enterprise scale.',
+        text: 'Senior DevOps Engineer in banking technology, delivering at enterprise scale.',
       },
       {
         period: 'Studies',
@@ -113,9 +118,19 @@ export default {
     ],
     awardsTitle: 'Recognition',
     awards: [{ name: 'Winning team', detail: 'Open data hackathon' }],
-    sideTitle: 'After hours',
-    side:
-      'Just Bread, a Flutter app for home bread baking with step-by-step recipes, timers and a hydration calculator. Built with a UX designer friend and released on iOS and Android.',
+  },
+  justBread: {
+    title: 'Just Bread',
+    intro:
+      'I co-created Just Bread, a Flutter app that guides home bakers step by step through bread, sourdough and pizza, with timers and a hydration calculator. I built the app; a UX designer friend designed it. It started as a hobby project and found an audience far beyond Poland.',
+    link: 'Visit justbread.app',
+    statsLabel: 'Just Bread in numbers',
+    stats: [
+      { value: '2,000+', label: 'downloads on iOS and Android' },
+      { value: '75%', label: 'of users outside Poland' },
+      { value: 'Top 100', label: 'Food & Drink apps in the App Store' },
+      { value: '5/5', label: 'App Store rating, 4.5/5 on Google Play' },
+    ],
   },
   contact: {
     title: "Let's talk about your infrastructure.",

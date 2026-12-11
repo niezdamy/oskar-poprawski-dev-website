@@ -7,6 +7,9 @@ const STORAGE_KEY = 'locale'
 
 // Priority: ?lang= query param, then the visitor's saved choice, then the browser language.
 function detectLocale() {
+  // The build-time prerender has no browser: it renders English.
+  if (typeof window === 'undefined') return 'en'
+
   const fromQuery = new URLSearchParams(window.location.search).get('lang')
   if (SUPPORTED_LOCALES.includes(fromQuery)) return fromQuery
 

@@ -49,10 +49,6 @@ const { t, tm, rt } = useI18n()
               </li>
             </ul>
           </div>
-          <div>
-            <h3 class="facts__title">{{ t('experience.sideTitle') }}</h3>
-            <p class="facts__text">{{ t('experience.side') }}</p>
-          </div>
         </div>
       </div>
     </div>

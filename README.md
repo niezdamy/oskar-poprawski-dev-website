@@ -26,6 +26,13 @@ The language is picked in this order: the `?lang=pl` or `?lang=en` query paramet
 previous choice (saved in `localStorage`), then the browser language (Polish for `pl-*`, English otherwise).
 Visitors can switch with the PL/EN toggle in the header.
 
+## Prerendering
+
+`npm run build` also renders the page to static HTML (English) with `src/entry-server.js` and
+`scripts/prerender.mjs`, so search engines, link previews and AI tools that don't run JavaScript
+can read the full content. `index.html` additionally carries schema.org `Person` data; keep it in
+sync with the copy in `src/locales/` when the profile changes.
+
 ## Local development
 
 ```bash
