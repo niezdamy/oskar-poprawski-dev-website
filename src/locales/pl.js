@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: 'Oskar Poprawski – DevOps i chmura',
+    title: 'Oskar Poprawski – inżynier DevOps dla startupów medycznych',
     description:
-      'Niezależny inżynier DevOps z Katowic, specjalizujący się w startupach medycznych. Google Cloud, CI/CD, infrastruktura jako kod i monitoring.',
+      'Inżynier DevOps z Katowic, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring i PostHog.',
   },
   nav: {
     medtech: 'Medtech',
@@ -72,6 +72,10 @@ export default {
         text: 'Dashboardy, alerty i dyżury, które wychwytują problemy, zanim zauważą je klienci.',
       },
       {
+        name: 'Analityka produktowa z PostHog',
+        text: 'Jestem entuzjastą PostHoga: zdarzenia, feature flagi i nagrania sesji skonfigurowane tak, żeby zespół widział, jak użytkownicy przyjmują każde wydanie.',
+      },
+      {
         name: 'Bezpieczeństwo',
         text: 'Kontrola dostępu, obsługa sekretów i reguły sieciowe sprawdzone okiem osoby z doświadczeniem w IT security.',
       },
@@ -103,7 +107,7 @@ export default {
       {
         period: 'Studia',
         org: 'Uniwersytet Śląski w Katowicach',
-        text: 'Wykształcenie informatyczne ze specjalizacją w bezpieczeństwie.',
+        text: 'Tytuł inżyniera i magistra, ze specjalizacją w bezpieczeństwie IT.',
       },
     ],
     credentialsTitle: 'Certyfikaty',

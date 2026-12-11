@@ -22,16 +22,18 @@ src/
 
 ## Languages
 
-The language is picked in this order: the `?lang=pl` or `?lang=en` query parameter, the visitor's
-previous choice (saved in `localStorage`), then the browser language (Polish for `pl-*`, English otherwise).
-Visitors can switch with the PL/EN toggle in the header.
+English lives at the site root and Polish at `/pl/`. On the root page the language is picked in this order:
+the `?lang=pl` or `?lang=en` query parameter, the visitor's previous choice (saved in `localStorage`),
+then the browser language. The PL/EN toggle switches in place and moves the address bar to the matching URL.
 
-## Prerendering
+## Prerendering and SEO
 
-`npm run build` also renders the page to static HTML (English) with `src/entry-server.js` and
-`scripts/prerender.mjs`, so search engines, link previews and AI tools that don't run JavaScript
-can read the full content. `index.html` additionally carries schema.org `Person` data; keep it in
-sync with the copy in `src/locales/` when the profile changes.
+`npm run build` renders each language to static HTML (`src/entry-server.js`, `scripts/prerender.mjs`):
+`dist/index.html` (English, canonical) and `dist/pl/index.html` (Polish), each with its own title, description,
+canonical URL, hreflang alternates and Open Graph tags, plus `dist/sitemap.xml`. Search engines, link previews
+and AI tools that don't run JavaScript therefore see the full content. `index.html` also carries schema.org
+`Person` data; keep it in sync with `src/locales/` when the profile changes. The public URL is `siteUrl` in
+`src/config/company.js`; the social preview image is `public/og-image.png`.
 
 ## Local development
 

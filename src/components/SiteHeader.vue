@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { SUPPORTED_LOCALES, rememberLocale } from '../i18n.js'
+import { SUPPORTED_LOCALES, rememberLocale, syncLocalePath } from '../i18n.js'
 import { company } from '../config/company.js'
 
 const { t, locale } = useI18n()
@@ -42,6 +42,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 function setLocale(next) {
   locale.value = next
   rememberLocale(next)
+  syncLocalePath(next)
 }
 </script>
 

@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: 'Oskar Poprawski – DevOps and cloud engineering',
+    title: 'Oskar Poprawski – DevOps Engineer for healthtech and medical startups',
     description:
-      'Independent DevOps engineer from Katowice, focused on medical and healthtech startups. Google Cloud, CI/CD, infrastructure as code and monitoring.',
+      'DevOps engineer from Katowice, Poland, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability and PostHog.',
   },
   nav: {
     medtech: 'Medtech',
@@ -72,6 +72,10 @@ export default {
         text: 'Dashboards, alerts and on-call practices that catch problems before your customers do.',
       },
       {
+        name: 'Product analytics with PostHog',
+        text: 'I’m a PostHog enthusiast: event tracking, feature flags and session replay set up so your team sees how each release lands with users.',
+      },
+      {
         name: 'Security hardening',
         text: 'Access control, secrets handling and network rules reviewed with an IT security background.',
       },
@@ -103,7 +107,7 @@ export default {
       {
         period: 'Studies',
         org: 'University of Silesia in Katowice',
-        text: 'IT education with a focus on security.',
+        text: 'Engineer’s degree (BEng) and Master’s degree (MSc), with a focus on IT security.',
       },
     ],
     credentialsTitle: 'Certification',

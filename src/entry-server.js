@@ -8,5 +8,10 @@ import { i18n } from './i18n.js'
 export async function render(locale = 'en') {
   i18n.global.locale.value = locale
   const app = createSSRApp(App).use(i18n)
-  return renderToString(app)
+  const html = await renderToString(app)
+  return {
+    html,
+    title: i18n.global.t('meta.title'),
+    description: i18n.global.t('meta.description'),
+  }
 }
