@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: 'Oskar Poprawski – DevOps i chmura',
+    title: 'Oskar Poprawski – inżynier DevOps dla startupów medycznych',
     description:
-      'Niezależny inżynier DevOps z Katowic, specjalizujący się w startupach medycznych. Google Cloud, CI/CD, infrastruktura jako kod i monitoring.',
+      'Inżynier DevOps z Katowic, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring, PostHog i wdrażanie AI.',
   },
   nav: {
     medtech: 'Medtech',
@@ -72,6 +72,14 @@ export default {
         text: 'Dashboardy, alerty i dyżury, które wychwytują problemy, zanim zauważą je klienci.',
       },
       {
+        name: 'Analityka produktowa z PostHog',
+        text: 'Jestem entuzjastą PostHoga: zdarzenia, feature flagi i nagrania sesji skonfigurowane tak, żeby zespół widział, jak użytkownicy przyjmują każde wydanie.',
+      },
+      {
+        name: 'Wdrażanie AI w firmie',
+        text: 'Sam używam narzędzi AI na co dzień i pomagam firmom wdrażać je bezpiecznie: dobór narzędzi, włączenie ich w codzienną pracę i pipeline’y oraz ochrona wrażliwych danych.',
+      },
+      {
         name: 'Bezpieczeństwo',
         text: 'Kontrola dostępu, obsługa sekretów i reguły sieciowe sprawdzone okiem osoby z doświadczeniem w IT security.',
       },
@@ -81,24 +89,29 @@ export default {
     title: 'Doświadczenie',
     timeline: [
       {
-        period: 'Obecnie',
+        period: '2022–obecnie',
         org: 'Infermedica',
         text: 'Infrastruktura i wdrożenia dla platformy healthtech opartej na AI, z której korzystają placówki medyczne.',
       },
       {
-        period: 'Wcześniej',
+        period: '2021–2022',
+        org: 'Rocksoft',
+        text: 'DevOps w software housie tworzącym produkty dla klientów.',
+      },
+      {
+        period: '2019–2021',
         org: 'CardioCube',
         text: 'Startup medtech tworzący oprogramowanie z asystentem głosowym dla pacjentów kardiologicznych.',
       },
       {
-        period: '2013–2017',
+        period: '2015–2019',
         org: 'ING Tech Poland',
-        text: 'Senior DevOps Engineer w technologii bankowej: ponad cztery lata dostarczania w skali korporacyjnej.',
+        text: 'Senior DevOps Engineer w technologii bankowej, dostarczanie w skali korporacyjnej.',
       },
       {
         period: 'Studia',
         org: 'Uniwersytet Śląski w Katowicach',
-        text: 'Wykształcenie informatyczne ze specjalizacją w bezpieczeństwie.',
+        text: 'Tytuł inżyniera i magistra, ze specjalizacją w bezpieczeństwie IT.',
       },
     ],
     credentialsTitle: 'Certyfikaty',
@@ -113,9 +126,19 @@ export default {
     ],
     awardsTitle: 'Wyróżnienia',
     awards: [{ name: 'Zwycięski zespół', detail: 'Hackathon open data' }],
-    sideTitle: 'Po godzinach',
-    side:
-      'Just Bread, aplikacja we Flutterze do domowego pieczenia chleba z przepisami krok po kroku, timerami i kalkulatorem hydracji. Stworzona razem z zaprzyjaźnioną projektantką UX i wydana na iOS i Androida.',
+  },
+  justBread: {
+    title: 'Just Bread',
+    intro:
+      'Współtworzyłem Just Bread, aplikację we Flutterze, która prowadzi domowych piekarzy krok po kroku przez chleb, zakwas i pizzę, z minutnikami i kalkulatorem hydratacji. Ja ją zaprogramowałem, a zaprzyjaźniona projektantka UX ją zaprojektowała. Zaczęła się jako hobby, a znalazła użytkowników daleko poza Polską.',
+    link: 'Odwiedź justbread.app',
+    statsLabel: 'Just Bread w liczbach',
+    stats: [
+      { value: '2000+', label: 'pobrań na iOS i Androida' },
+      { value: '75%', label: 'użytkowników spoza Polski' },
+      { value: 'Top 100', label: 'aplikacji Jedzenie i napoje w App Store' },
+      { value: '5/5', label: 'ocena w App Store, 4,5/5 w Google Play' },
+    ],
   },
   contact: {
     title: 'Porozmawiajmy o Twojej infrastrukturze.',

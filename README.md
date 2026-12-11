@@ -1,5 +1,7 @@
 # oskar-poprawski-dev-website
 
+https://oskarpoprawski.dev
+
 Company website of Oskar Poprawski (sole proprietorship): DevOps and cloud engineering.
 Built with Vue 3 and Vite, available in Polish and English, and deployed to GitHub Pages.
 
@@ -22,9 +24,18 @@ src/
 
 ## Languages
 
-The language is picked in this order: the `?lang=pl` or `?lang=en` query parameter, the visitor's
-previous choice (saved in `localStorage`), then the browser language (Polish for `pl-*`, English otherwise).
-Visitors can switch with the PL/EN toggle in the header.
+English lives at the site root and Polish at `/pl/`. On the root page the language is picked in this order:
+the `?lang=pl` or `?lang=en` query parameter, the visitor's previous choice (saved in `localStorage`),
+then the browser language. The PL/EN toggle switches in place and moves the address bar to the matching URL.
+
+## Prerendering and SEO
+
+`npm run build` renders each language to static HTML (`src/entry-server.js`, `scripts/prerender.mjs`):
+`dist/index.html` (English, canonical) and `dist/pl/index.html` (Polish), each with its own title, description,
+canonical URL, hreflang alternates and Open Graph tags, plus `dist/sitemap.xml`. Search engines, link previews
+and AI tools that don't run JavaScript therefore see the full content. `index.html` also carries schema.org
+`Person` data; keep it in sync with `src/locales/` when the profile changes. The public URL is `siteUrl` in
+`src/config/company.js`; the social preview image is `public/og-image.png`.
 
 ## Local development
 
@@ -40,5 +51,5 @@ npm run preview   # serve the production build locally
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
 In the repository settings (Settings → Pages) the source must be set to **GitHub Actions**.
 
-Vite uses a relative `base` (`./`), so the site works both under `https://niezdamy.github.io/oskar-poprawski-dev-website/`
-and on a custom domain without changes.
+The site is served at `https://oskarpoprawski.dev/` (custom domain set in Settings → Pages; DNS at Cloudflare).
+Vite uses a relative `base` (`./`), so the build also works under `https://niezdamy.github.io/oskar-poprawski-dev-website/`.

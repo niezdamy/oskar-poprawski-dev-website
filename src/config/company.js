@@ -1,6 +1,8 @@
 // Language-independent company details. Fill in the TODO fields before going live;
 // empty fields are hidden on the page.
 export const company = {
+  // Public address of the site, used for canonical URLs, hreflang and the sitemap.
+  siteUrl: 'https://oskarpoprawski.dev/',
   name: 'Oskar Poprawski',
   legalName: 'Oskar Poprawski', // TODO: full business name as registered in CEIDG
   email: 'oskar.poprawski.dev@gmail.com',
