@@ -20,11 +20,22 @@ function detectLocale() {
   return (navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en'
 }
 
+// Polish typography: a one-letter word (a, i, o, u, w, z) never ends a line, so it is tied
+// to the next word with a no-break space.
+function tieOrphans(value) {
+  if (typeof value === 'string') return value.replace(/(^|\s)([aiouwzAIOUWZ])\s+/g, '$1$2\u00a0')
+  if (Array.isArray(value)) return value.map(tieOrphans)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, tieOrphans(item)]))
+  }
+  return value
+}
+
 export const i18n = createI18n({
   legacy: false,
   locale: detectLocale(),
   fallbackLocale: 'en',
-  messages: { en, pl },
+  messages: { en, pl: tieOrphans(pl) },
 })
 
 export function rememberLocale(locale) {

@@ -1,35 +1,43 @@
 /*
   Design tokens
-  Concrete and steel from Silesian industrial architecture, with one signal yellow
-  borrowed from safety markings. Yellow is only ever a fill, never text on light ground.
+  The page sits between two worlds the work lives in: the clinic and the server room.
+  Surfaces are cool clinical white; the hero and contact bands are deep scrub teal.
+  Signal yellow (Silesian safety marking) is the trace and the call to action, used only on teal
+  or as a fill, never as text on light ground.
+  One family, Archivo, with its width axis doing the work: expanded for display, condensed
+  for the stage labels on the trace, normal width for reading.
   Spacing follows an 8pt grid (4pt for micro gaps); motion uses the 100/150/200/300ms scale.
 */
 :root {
-  --concrete: #eceeef;
-  --paper: #ffffff;
-  --ink: #16222e;
-  --steel: #4f5e6b;
-  --rule: #cdd3d8;
+  --paper: #f2f5f4;
+  --panel: #ffffff;
+  --scrub: #0f3d44;
+  --scrub-deep: #0b3036;
+  --ink: #0f2a30;
+  --steel: #4a6066;
+  --rule: #c9d5d4;
   --signal: #f5c400;
-  --signal-hover: #e0b300;
-  --on-ink-muted: #b9c3cc;
-  --ink-rule: #33424f;
+  --signal-hover: #ffd83d;
+  --on-scrub: #f2f5f4;
+  --on-scrub-muted: #a9c2c4;
+  --scrub-rule: #2b5a61;
+  --scrub-grid: rgba(242, 245, 244, 0.07);
 
   --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --wide: 125%;
-  --semi-wide: 112%;
+  --expanded: 125%;
+  --semi: 110%;
+  --condensed: 80%;
 
-  /* Type scale: meta / secondary / body, then display steps */
-  --text-meta: 0.75rem;
-  --text-secondary: 0.875rem;
-  --text-body: 1rem;
-  --text-lead: 1.25rem;
-  --text-h3: 1.25rem;
-  --text-stage: 1.5rem;
-  --text-h2: clamp(2rem, 4vw, 2.75rem);
-  --text-h1: clamp(2.5rem, 7vw, 5.5rem);
+  /* Type scale (classical steps): 14 / 17 / 21 / 28, then fluid display sizes */
+  --text-meta: 0.875rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.3125rem;
+  --text-h3: 1.3125rem;
+  --text-stage: 1.75rem;
+  --text-h2: clamp(2rem, 4.2vw, 3rem);
+  --text-h1: clamp(2.375rem, 6.4vw, 5.25rem);
 
-  --gutter: clamp(24px, 4vw, 48px);
+  --gutter: clamp(20px, 4vw, 48px);
   --section: clamp(72px, 10vw, 128px);
   --hit: 44px;
   --vp-wide: 1280px;
@@ -38,6 +46,8 @@
   --motion-150: 150ms;
   --motion-200: 200ms;
   --motion-300: 300ms;
+  --trace-draw: 2400ms;
+  --trace-start: 300ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -54,19 +64,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--concrete);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: 600;
 }
 
 h1,
@@ -78,6 +82,12 @@ ul,
 dl,
 dd {
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
 }
 
 ol,
@@ -118,22 +128,31 @@ a {
   top: -64px;
   z-index: 20;
   padding: 8px 16px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--signal);
+  color: var(--ink);
 }
 
 .skip-link:focus {
   top: 16px;
 }
 
-/* Header */
+/* Dark bands share a yellow focus ring so it stays visible */
+.site-header :focus-visible,
+.hero :focus-visible,
+.contact :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--signal);
+}
+
+/* Header: same teal as the hero, so the first screen reads as one band */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--concrete);
-  border-bottom: 1px solid var(--rule);
+  background: var(--scrub);
+  color: var(--on-scrub);
+  border-bottom: 1px solid var(--scrub-rule);
 }
 
 .site-header__inner {
@@ -147,15 +166,15 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: var(--hit);
-  font-stretch: var(--wide);
-  font-weight: 600;
+  font-stretch: var(--expanded);
+  font-weight: 650;
   text-decoration: none;
   letter-spacing: -0.01em;
 }
 
 .site-nav {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   margin-left: auto;
 }
 
@@ -163,14 +182,15 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: var(--hit);
-  color: var(--steel);
+  color: var(--on-scrub-muted);
   text-decoration: none;
   font-weight: 500;
+  transition: color var(--motion-150) ease;
 }
 
 .lang-switch {
   display: flex;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--scrub-rule);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -181,21 +201,20 @@ a {
   padding: 0 12px;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--on-scrub-muted);
   font: inherit;
-  font-size: var(--text-secondary);
+  font-size: var(--text-meta);
   font-weight: 600;
   cursor: pointer;
 }
 
 .lang-switch button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--on-scrub);
+  color: var(--scrub);
 }
 
 .lang-switch button:focus-visible {
   outline-offset: -4px;
-  outline-color: var(--signal);
 }
 
 .menu-button {
@@ -204,10 +223,10 @@ a {
   gap: 8px;
   min-height: var(--hit);
   padding: 0 12px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--scrub-rule);
   border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
+  background: transparent;
+  color: var(--on-scrub);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -261,25 +280,28 @@ a {
 /* Hero */
 
 .hero {
-  padding: clamp(64px, 11vw, 144px) 0 clamp(56px, 8vw, 96px);
+  padding-top: clamp(64px, 10vw, 136px);
+  background: var(--scrub);
+  color: var(--on-scrub);
 }
 
 .hero__headline {
-  max-width: 15ch;
+  max-width: 14ch;
   font-size: var(--text-h1);
-  font-stretch: var(--wide);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-stretch: var(--expanded);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+  hyphens: manual;
 }
 
 .hero__intro {
-  max-width: 65ch;
+  max-width: 60ch;
   margin-top: 32px;
   font-size: var(--text-lead);
   line-height: 1.5;
-  color: var(--steel);
+  color: var(--on-scrub-muted);
 }
 
 .hero__actions {
@@ -292,7 +314,7 @@ a {
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 52px;
   padding: 0 24px;
   border-radius: 4px;
   font-weight: 600;
@@ -307,96 +329,88 @@ a {
 }
 
 .btn--quiet {
-  border: 2px solid var(--rule);
+  color: var(--on-scrub);
+  border: 2px solid var(--scrub-rule);
 }
 
 /*
-  Pipeline: one orchestrated page-load moment. Each stage's track segment grows (transform)
-  and its node lights up (opacity), one stage after another.
+  Rhythm strip: the hero's one memorable element.
+  Monitor-paper grid behind a single yellow trace with one beat per engagement stage.
+  The trace draws once (stroke-dashoffset); each stage fades in as its beat passes.
 */
 
-.pipeline {
+.strip {
+  margin-top: clamp(64px, 9vw, 112px);
+  padding: 40px 0 clamp(48px, 7vw, 80px);
+  background-color: var(--scrub-deep);
+  background-image:
+    linear-gradient(var(--scrub-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--scrub-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-top: 1px solid var(--scrub-rule);
+}
+
+.strip__label {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--on-scrub-muted);
+}
+
+.strip__trace {
+  display: block;
+  width: 100%;
+  height: 96px;
+  margin-top: 16px;
+  overflow: visible;
+}
+
+.strip__trace path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw var(--trace-draw) cubic-bezier(0.45, 0, 0.55, 1) var(--trace-start) forwards;
+}
+
+.strip__stages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(64px, 9vw, 112px);
+  margin-top: 16px;
 }
 
-.pipeline__stage {
-  --delay: calc(400ms + var(--stage) * 320ms);
-  position: relative;
+/* Each stage appears when the trace reaches its beat, a fifth of the way into its segment */
+.strip__stage {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 48px 24px 0 0;
+  gap: 4px;
+  padding-right: 24px;
+  animation: stage-on var(--motion-300) var(--ease-out) both;
+  animation-delay: calc(var(--trace-start) + (var(--stage) + 0.2) * var(--trace-draw) / 4);
 }
 
-/* Track segment: grey base + ink fill that scales in from the left */
-.pipeline__stage::before,
-.pipeline__stage::after {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 0;
-  right: 0;
-  height: 4px;
-}
-
-.pipeline__stage::before {
-  background: var(--rule);
-}
-
-.pipeline__stage::after {
-  background: var(--ink);
-  transform-origin: left center;
-  animation: segment-in var(--motion-300) var(--ease-out) both;
-  animation-delay: var(--delay);
-}
-
-.pipeline__node {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 4px solid var(--rule);
-}
-
-.pipeline__node::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: var(--signal);
-  border: 4px solid var(--ink);
-  animation: node-on var(--motion-150) var(--ease-out) both;
-  animation-delay: var(--delay);
-}
-
-.pipeline__name {
+.strip__name {
   font-size: var(--text-stage);
-  font-stretch: var(--semi-wide);
+  font-stretch: var(--condensed);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
+  color: var(--on-scrub);
 }
 
-.pipeline__text {
-  max-width: 28ch;
-  color: var(--steel);
+.strip__text {
+  max-width: 26ch;
+  color: var(--on-scrub-muted);
 }
 
-@keyframes segment-in {
-  from {
-    transform: scaleX(0);
-  }
+@keyframes trace-draw {
   to {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes node-on {
+@keyframes stage-on {
   from {
     opacity: 0;
   }
@@ -409,16 +423,17 @@ a {
 
 .section {
   padding: var(--section) 0;
-  border-top: 1px solid var(--rule);
 }
 
 .section--panel {
-  background: var(--paper);
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(32px, 6vw, 96px);
 }
 
@@ -430,69 +445,78 @@ a {
 
 .section__title {
   font-size: var(--text-h2);
-  font-stretch: var(--wide);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-stretch: var(--semi);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .section__intro {
-  max-width: 65ch;
+  max-width: 60ch;
   margin-top: 24px;
   color: var(--steel);
 }
 
-/* Medtech */
+/* Medtech: a statement beside the title, then three plain points */
 
-.medtech__title {
-  max-width: 18ch;
+.medtech__head {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.medtech__intro {
+  max-width: 52ch;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .medtech__points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
-  margin-top: 56px;
+  margin-top: clamp(48px, 7vw, 88px);
 }
 
 .medtech__points li {
-  padding-top: 24px;
-  border-top: 4px solid var(--signal);
+  padding-top: 20px;
+  border-top: 2px solid var(--scrub);
 }
 
-.medtech__points h3 {
+.medtech__points h3,
+.service-list__item h3,
+.timeline__entry h3 {
   font-size: var(--text-h3);
-  font-stretch: var(--semi-wide);
+  font-stretch: var(--semi);
   font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .medtech__points p {
+  max-width: 40ch;
   margin-top: 8px;
   color: var(--steel);
 }
 
-/* Services */
+/* Services: two columns of ruled entries on wide screens */
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
 
 .service-list__item {
-  padding: 24px 0;
-  border-top: 2px solid var(--ink);
-}
-
-.service-list__item:last-child {
-  border-bottom: 2px solid var(--ink);
-}
-
-.service-list__item h3 {
-  font-size: var(--text-h3);
-  font-stretch: var(--semi-wide);
-  font-weight: 600;
-  line-height: 1.25;
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--rule);
 }
 
 .service-list__item p {
-  max-width: 65ch;
+  max-width: 44ch;
   margin-top: 8px;
   color: var(--steel);
 }
@@ -508,24 +532,19 @@ a {
 }
 
 .timeline__entry:first-child {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--scrub);
 }
 
 .timeline__period {
+  padding-top: 2px;
+  font-size: var(--text-meta);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--steel);
 }
 
-.timeline__entry h3 {
-  font-size: var(--text-h3);
-  font-stretch: var(--semi-wide);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
 .timeline__entry p {
-  max-width: 65ch;
+  max-width: 60ch;
   margin-top: 4px;
   color: var(--steel);
 }
@@ -533,16 +552,17 @@ a {
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 32px;
-  margin-top: 64px;
+  gap: 48px 40px;
+  margin-top: 72px;
 }
 
 .facts__title {
   font-size: var(--text-body);
-  font-weight: 600;
-  padding-bottom: 8px;
+  font-stretch: var(--semi);
+  font-weight: 650;
+  padding-bottom: 12px;
   margin-bottom: 16px;
-  border-bottom: 4px solid var(--signal);
+  border-bottom: 2px solid var(--scrub);
 }
 
 .facts__list {
@@ -558,7 +578,10 @@ a {
 
 .facts__list span,
 .facts__text {
-  font-size: var(--text-secondary);
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-meta);
+  line-height: 1.55;
   color: var(--steel);
 }
 
@@ -566,23 +589,24 @@ a {
 
 .contact {
   padding: var(--section) 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--scrub);
+  color: var(--on-scrub);
 }
 
 .contact__title {
   max-width: 18ch;
   font-size: var(--text-h2);
-  font-stretch: var(--wide);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-stretch: var(--semi);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .contact__text {
-  max-width: 65ch;
+  max-width: 60ch;
   margin-top: 24px;
-  color: var(--on-ink-muted);
+  color: var(--on-scrub-muted);
 }
 
 .contact__email {
@@ -591,8 +615,8 @@ a {
   margin-top: 40px;
   padding-bottom: 8px;
   font-size: clamp(1.25rem, 4.2vw, 3rem);
-  font-stretch: var(--wide);
-  font-weight: 600;
+  font-stretch: var(--expanded);
+  font-weight: 650;
   line-height: 1.2;
   color: var(--signal);
   text-decoration: none;
@@ -612,22 +636,18 @@ a {
   transition: transform var(--motion-150) var(--ease-out);
 }
 
-.contact a:focus-visible {
-  outline-color: var(--signal);
-}
-
 .contact__details {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 24px;
   margin-top: 64px;
   padding-top: 24px;
-  border-top: 1px solid var(--ink-rule);
+  border-top: 1px solid var(--scrub-rule);
 }
 
 .contact__details dt {
-  font-size: var(--text-secondary);
-  color: var(--on-ink-muted);
+  font-size: var(--text-meta);
+  color: var(--on-scrub-muted);
 }
 
 .contact__details dd {
@@ -650,10 +670,9 @@ a {
 
 .site-footer {
   padding: 32px 0;
-  background: var(--ink);
-  border-top: 1px solid var(--ink-rule);
-  color: var(--on-ink-muted);
-  font-size: var(--text-secondary);
+  background: var(--scrub-deep);
+  color: var(--on-scrub-muted);
+  font-size: var(--text-meta);
 }
 
 .site-footer__inner {
@@ -672,8 +691,9 @@ a {
 /* Hover extras only where hover exists */
 
 @media (hover: hover) {
-  .site-nav a:hover {
-    color: var(--ink);
+  .site-nav a:hover,
+  .lang-switch button[aria-pressed='false']:hover {
+    color: var(--on-scrub);
   }
 
   .btn--primary:hover {
@@ -682,11 +702,19 @@ a {
   }
 
   .btn--quiet:hover {
-    border-color: var(--ink);
+    border-color: var(--on-scrub-muted);
   }
 
   .contact__email:hover::after {
     transform: scaleY(2);
+  }
+}
+
+/* Medium: services drop to one column before the split gets cramped */
+
+@media (max-width: 1023.98px) {
+  .service-list {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -714,7 +742,7 @@ a {
   .mobile-menu {
     display: grid;
     padding: 8px var(--gutter) 16px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--scrub-rule);
   }
 
   .mobile-menu a {
@@ -723,64 +751,53 @@ a {
     min-height: 48px;
     font-weight: 500;
     text-decoration: none;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--scrub-rule);
   }
 
   .mobile-menu a:last-child {
     border-bottom: 0;
   }
 
+  .hero__headline {
+    font-stretch: var(--semi);
+  }
+
   .split,
+  .medtech__head,
   .medtech__points,
   .facts {
     grid-template-columns: 1fr;
+  }
+
+  .medtech__head {
+    gap: 24px;
   }
 
   .split__aside {
     position: static;
   }
 
-  /* Pipeline turns vertical: the track runs down the left edge */
-  .pipeline {
-    grid-template-columns: 1fr;
+  /* The strip stays horizontal (a compressed rhythm); stages stack two by two below it */
+  .strip__trace {
+    height: 72px;
   }
 
-  .pipeline__stage {
-    padding: 0 0 32px 48px;
+  .strip__stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 0;
   }
 
-  .pipeline__stage::before,
-  .pipeline__stage::after {
-    top: 0;
-    bottom: 0;
-    left: 9px;
-    right: auto;
-    width: 4px;
-    height: auto;
+  .strip__name {
+    font-size: var(--text-lead);
   }
 
-  .pipeline__stage::after {
-    transform-origin: center top;
-    animation-name: segment-down;
-  }
-
-  .pipeline__stage:last-child::before,
-  .pipeline__stage:last-child::after {
-    display: none;
+  .strip__text {
+    font-size: var(--text-meta);
   }
 
   .timeline__entry {
     grid-template-columns: 1fr;
     gap: 4px;
-  }
-}
-
-@keyframes segment-down {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
   }
 }
 
@@ -796,5 +813,9 @@ a {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .strip__trace path {
+    stroke-dashoffset: 0;
   }
 }
