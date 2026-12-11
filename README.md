@@ -1,20 +1,44 @@
-# Strona firmowa – Oskar Poprawski
+# oskar-poprawski-dev-website
 
-Strona firmowa w Vue 3 + Vite, publikowana automatycznie na GitHub Pages.
+Company website of Oskar Poprawski (sole proprietorship): DevOps and cloud engineering.
+Built with Vue 3 and Vite, available in Polish and English, and deployed to GitHub Pages.
 
-## Edycja treści
+## Project structure
 
-Wszystkie dane firmy (nazwa, usługi, kontakt, NIP, REGON, adres) są w pliku `src/company.js`.
+```
+src/
+  config/company.js   Language-independent details: e-mail, phone, tax IDs, address, profile links
+  locales/en.js       English copy
+  locales/pl.js       Polish copy
+  i18n.js             vue-i18n setup and language detection
+  components/         One component per page section
+  styles/main.css     Design tokens and all styles
+```
 
-## Praca lokalnie
+## Editing content
+
+- Text shown on the page lives in `src/locales/en.js` and `src/locales/pl.js`. Keep both files in the same shape.
+- Contact and legal details live in `src/config/company.js`. Empty fields are hidden on the page.
+
+## Languages
+
+The language is picked in this order: the `?lang=pl` or `?lang=en` query parameter, the visitor's
+previous choice (saved in `localStorage`), then the browser language (Polish for `pl-*`, English otherwise).
+Visitors can switch with the PL/EN toggle in the header.
+
+## Local development
 
 ```bash
 npm install
-npm run dev      # podgląd na http://localhost:5173
-npm run build    # wersja produkcyjna w katalogu dist/
+npm run dev       # dev server on http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve the production build locally
 ```
 
-## Publikacja
+## Deployment
 
-Każdy push na gałąź `main` uruchamia workflow `.github/workflows/deploy.yml`, który buduje stronę i publikuje ją na GitHub Pages.
-W ustawieniach repozytorium (Settings → Pages) źródłem musi być **GitHub Actions**.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
+In the repository settings (Settings → Pages) the source must be set to **GitHub Actions**.
+
+Vite uses a relative `base` (`./`), so the site works both under `https://niezdamy.github.io/oskar-poprawski-dev-website/`
+and on a custom domain without changes.
