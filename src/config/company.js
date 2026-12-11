@@ -2,7 +2,7 @@
 // empty fields are hidden on the page.
 export const company = {
   // Public address of the site, used for canonical URLs, hreflang and the sitemap.
-  siteUrl: 'https://niezdamy.github.io/oskar-poprawski-dev-website/',
+  siteUrl: 'https://oskarpoprawski.dev/',
   name: 'Oskar Poprawski',
   legalName: 'Oskar Poprawski', // TODO: full business name as registered in CEIDG
   email: 'oskar.poprawski.dev@gmail.com',
