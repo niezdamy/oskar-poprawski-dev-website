@@ -5,7 +5,7 @@ const { t, tm, rt } = useI18n()
 </script>
 
 <template>
-  <section id="services" class="section">
+  <section id="services" class="section section--panel">
     <div class="wrap split">
       <div class="split__aside">
         <h2 class="section__title">{{ t('services.title') }}</h2>
