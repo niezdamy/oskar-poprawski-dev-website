@@ -3,6 +3,7 @@ import { watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
+import MedtechSection from './components/MedtechSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import ContactSection from './components/ContactSection.vue'
@@ -23,6 +24,7 @@ watchEffect(() => {
   <SiteHeader />
   <main id="main">
     <HeroSection />
+    <MedtechSection />
     <ServicesSection />
     <ExperienceSection />
     <ContactSection />
