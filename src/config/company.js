@@ -3,7 +3,7 @@
 export const company = {
   name: 'Oskar Poprawski',
   legalName: 'Oskar Poprawski', // TODO: full business name as registered in CEIDG
-  email: 'hello@example.com', // TODO: business e-mail address
+  email: 'oskar.poprawski.dev@gmail.com',
   phone: '', // TODO: e.g. '+48 600 000 000'
   nip: '', // TODO: tax ID
   regon: '', // TODO: REGON number

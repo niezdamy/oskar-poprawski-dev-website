@@ -2,20 +2,22 @@ export default {
   meta: {
     title: 'Oskar Poprawski – DevOps and cloud engineering',
     description:
-      'Independent DevOps engineer from Katowice. Google Cloud, CI/CD, infrastructure as code and monitoring for software teams.',
+      'Independent DevOps engineer from Katowice, focused on medical and healthtech startups. Google Cloud, CI/CD, infrastructure as code and monitoring.',
   },
   nav: {
+    medtech: 'Medtech',
     services: 'Services',
     experience: 'Experience',
     contact: 'Contact',
     language: 'Language',
     main: 'Main navigation',
     skip: 'Skip to content',
+    menu: 'Menu',
   },
   hero: {
     headline: 'Cloud infrastructure that ships, scales and stays up.',
     intro:
-      "I'm Oskar Poprawski, an independent DevOps engineer based in Katowice. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
+      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice who specialises in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
     primaryCta: 'Write to me',
     secondaryCta: 'See services',
     pipelineLabel: 'How a typical engagement runs',
@@ -24,6 +26,25 @@ export default {
       { name: 'Automate', text: 'CI/CD pipelines and infrastructure as code.' },
       { name: 'Deploy', text: 'Repeatable releases to Google Cloud and Kubernetes.' },
       { name: 'Observe', text: 'Monitoring and alerts your team can trust.' },
+    ],
+  },
+  medtech: {
+    title: 'Focused on medical startups',
+    intro:
+      'Most of my recent work has been in healthtech: an AI platform used by healthcare providers and a voice-assistant startup for cardiac patients. I know what changes when the data describes people’s health.',
+    points: [
+      {
+        name: 'Sensitive data, handled with care',
+        text: 'Access control, encryption and audit trails designed in from day one, not bolted on before an audit.',
+      },
+      {
+        name: 'Reliability people can count on',
+        text: 'Monitoring and on-call set up for systems that patients and clinicians rely on.',
+      },
+      {
+        name: 'Built for startup pace',
+        text: 'Infrastructure that fits a small team today and grows with each funding round, without a rewrite.',
+      },
     ],
   },
   services: {
@@ -65,6 +86,11 @@ export default {
         text: 'Infrastructure and delivery for an AI healthtech platform used by healthcare providers.',
       },
       {
+        period: 'Earlier',
+        org: 'CardioCube',
+        text: 'Medtech startup building voice-assistant software for cardiac patients.',
+      },
+      {
         period: '2013–2017',
         org: 'ING Tech Poland',
         text: 'Senior DevOps Engineer in banking technology: more than four years of delivery at enterprise scale.',
@@ -85,6 +111,8 @@ export default {
       { name: 'Cloud thinking: how the public cloud changes the way developers work', detail: 'ING Tech Poland meetup, Katowice' },
       { name: 'Voice interfaces', detail: 'Santa Cloud 5 charity meetup, Women in Technology Poland, 2019' },
     ],
+    awardsTitle: 'Recognition',
+    awards: [{ name: 'Winning team', detail: 'Open data hackathon' }],
     sideTitle: 'After hours',
     side:
       'Just Bread, a Flutter app for home bread baking with step-by-step recipes, timers and a hydration calculator. Built with a UX designer friend and released on iOS and Android.',

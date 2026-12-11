@@ -2,20 +2,22 @@ export default {
   meta: {
     title: 'Oskar Poprawski – DevOps i chmura',
     description:
-      'Niezależny inżynier DevOps z Katowic. Google Cloud, CI/CD, infrastruktura jako kod i monitoring dla zespołów tworzących oprogramowanie.',
+      'Niezależny inżynier DevOps z Katowic, specjalizujący się w startupach medycznych. Google Cloud, CI/CD, infrastruktura jako kod i monitoring.',
   },
   nav: {
+    medtech: 'Medtech',
     services: 'Usługi',
     experience: 'Doświadczenie',
     contact: 'Kontakt',
     language: 'Język',
     main: 'Nawigacja główna',
     skip: 'Przejdź do treści',
+    menu: 'Menu',
   },
   hero: {
     headline: 'Infrastruktura w chmurze, która wdraża, skaluje się i działa.',
     intro:
-      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem.',
+      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic. Specjalizuję się w pracy ze startupami medycznymi. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem.',
     primaryCta: 'Napisz do mnie',
     secondaryCta: 'Zobacz usługi',
     pipelineLabel: 'Jak wygląda typowa współpraca',
@@ -24,6 +26,25 @@ export default {
       { name: 'Automatyzacja', text: 'Pipeline’y CI/CD i infrastruktura jako kod.' },
       { name: 'Wdrożenie', text: 'Powtarzalne wydania na Google Cloud i Kubernetes.' },
       { name: 'Obserwacja', text: 'Monitoring i alerty, którym zespół ufa.' },
+    ],
+  },
+  medtech: {
+    title: 'Specjalizacja: startupy medyczne',
+    intro:
+      'Większość moich ostatnich projektów to healthtech: platforma AI, z której korzystają placówki medyczne, oraz startup tworzący asystenta głosowego dla pacjentów kardiologicznych. Wiem, co się zmienia, gdy dane dotyczą czyjegoś zdrowia.',
+    points: [
+      {
+        name: 'Wrażliwe dane pod kontrolą',
+        text: 'Kontrola dostępu, szyfrowanie i ślad audytowy projektowane od pierwszego dnia, a nie doklejane przed audytem.',
+      },
+      {
+        name: 'Niezawodność, na której można polegać',
+        text: 'Monitoring i dyżury ustawione pod systemy, na których polegają pacjenci i lekarze.',
+      },
+      {
+        name: 'Tempo startupu',
+        text: 'Infrastruktura dopasowana do małego zespołu dziś, która rośnie z każdą rundą finansowania bez przepisywania od zera.',
+      },
     ],
   },
   services: {
@@ -65,6 +86,11 @@ export default {
         text: 'Infrastruktura i wdrożenia dla platformy healthtech opartej na AI, z której korzystają placówki medyczne.',
       },
       {
+        period: 'Wcześniej',
+        org: 'CardioCube',
+        text: 'Startup medtech tworzący oprogramowanie z asystentem głosowym dla pacjentów kardiologicznych.',
+      },
+      {
         period: '2013–2017',
         org: 'ING Tech Poland',
         text: 'Senior DevOps Engineer w technologii bankowej: ponad cztery lata dostarczania w skali korporacyjnej.',
@@ -85,6 +111,8 @@ export default {
       { name: 'Cloud thinking: jak chmura publiczna zmienia pracę programisty', detail: 'Meetup ING Tech Poland, Katowice' },
       { name: 'Interfejsy głosowe', detail: 'Charytatywny meetup Santa Cloud 5, Women in Technology Poland, 2019' },
     ],
+    awardsTitle: 'Wyróżnienia',
+    awards: [{ name: 'Zwycięski zespół', detail: 'Hackathon open data' }],
     sideTitle: 'Po godzinach',
     side:
       'Just Bread, aplikacja we Flutterze do domowego pieczenia chleba z przepisami krok po kroku, timerami i kalkulatorem hydracji. Stworzona razem z zaprzyjaźnioną projektantką UX i wydana na iOS i Androida.',
