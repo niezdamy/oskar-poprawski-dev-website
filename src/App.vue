@@ -7,6 +7,7 @@ import MedtechSection from './components/MedtechSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import JustBreadSection from './components/JustBreadSection.vue'
+import StackSection from './components/StackSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
@@ -30,6 +31,7 @@ watchEffect(() => {
     <ServicesSection />
     <ExperienceSection />
     <JustBreadSection />
+    <StackSection />
     <ContactSection />
   </main>
   <SiteFooter />

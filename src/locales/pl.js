@@ -8,6 +8,7 @@ export default {
     medtech: 'Medtech',
     services: 'Usługi',
     experience: 'Doświadczenie',
+    stack: 'Technologie',
     contact: 'Kontakt',
     language: 'Język',
     main: 'Nawigacja główna',
@@ -116,21 +117,58 @@ export default {
     ],
     credentialsTitle: 'Certyfikaty',
     credentials: [
-      { name: 'Google Cloud Certified Professional Cloud DevOps Engineer', detail: 'Wydany w 2024' },
-      { name: 'Odznaki Google Cloud Skill Badges', detail: '9 odznak, 52 laboratoria praktyczne' },
+      {
+        name: 'Google Cloud Certified Professional Cloud DevOps Engineer',
+        detail: 'Zdany w grudniu 2024. Do sprawdzenia na Credly.',
+        url: 'https://www.credly.com/badges/94f7bad6-7b33-4721-a388-5e7e08212770',
+      },
+      {
+        name: 'Odznaki Google Cloud Skill Badges',
+        detail: '9 odznak, 52 laboratoria praktyczne. Zobacz profil Skills Boost.',
+        url: 'https://www.cloudskillsboost.google/public_profiles/1bd9a13d-7de0-486e-9153-8fb0ddc03512',
+      },
+    ],
+    awardsTitle: 'Wyróżnienia',
+    awards: [
+      {
+        name: 'Pierwsze miejsce z zespołem',
+        detail: 'Hackathon Open Data 2019, organizowany przez administrację rządową i NASK',
+      },
     ],
     talksTitle: 'Wystąpienia',
     talks: [
-      { name: 'Cloud thinking: jak chmura publiczna zmienia pracę programisty', detail: 'Meetup ING Tech Poland, Katowice' },
+      { name: 'Jak programiści mogą lepiej współpracować z biznesem', detail: 'Meetup CodeBB, 2021' },
+      { name: 'Cloud thinking: jak chmura publiczna zmienia pracę programisty', detail: 'Meetup MeeTech, ING Tech Poland, Katowice, 2019' },
       { name: 'Interfejsy głosowe', detail: 'Charytatywny meetup Santa Cloud 5, Women in Technology Poland, 2019' },
     ],
-    awardsTitle: 'Wyróżnienia',
-    awards: [{ name: 'Zwycięski zespół', detail: 'Hackathon open data' }],
+    communityTitle: 'Nauczanie i społeczność',
+    community: [
+      { name: 'Mentor na hackathonie HackOne', detail: 'Z ramienia ING Tech Poland, 2019' },
+      { name: 'Współorganizacja konferencji Cloudyna', detail: 'Razem ze społecznością Gruba.IT, 2019' },
+      { name: 'Instruktor .NET w programie Corporate Readiness Certificate', detail: 'Ścieżka Developer’s Journey dla studentów, 2018 i 2019' },
+      { name: 'Wewnętrzne szkolenia z C# i .NET', detail: 'Prowadzący w ING Tech Poland, 2018' },
+    ],
+  },
+  stack: {
+    title: 'Narzędzia, z którymi pracuję',
+    intro:
+      'Zaczynałem jako full-stack developer .NET, więc czytam kod Twojej aplikacji, a nie tylko Terraform. Dobre oprogramowanie powstaje wtedy, gdy rozumie się wartość, jaką ma dać biznesowi.',
+    groupsLabel: 'Technologie według obszarów',
+    groups: [
+      { name: 'Chmura', items: ['Google Cloud (główna platforma)', 'AWS', 'Azure'] },
+      { name: 'Dostarczanie', items: ['Terraform', 'Docker', 'Kubernetes', 'Pipeline’y CI/CD'] },
+      { name: 'Kod', items: ['C# i .NET', 'TypeScript i JavaScript', 'Angular i Vue', 'Flutter'] },
+      { name: 'Dane', items: ['SQL Server', 'MySQL', 'MongoDB', 'Redis', 'DynamoDB'] },
+      { name: 'Produkt', items: ['PostHog', 'Figma'] },
+    ],
+    githubTitle: 'Kod na widoku',
+    githubText: 'Projekty poboczne, eksperymenty i narzędzia, które testuję, trzymam na GitHubie.',
+    githubLink: 'Zobacz mój GitHub',
   },
   justBread: {
     title: 'Just Bread',
     intro:
-      'Współtworzyłem Just Bread, aplikację we Flutterze, która prowadzi domowych piekarzy krok po kroku przez chleb, zakwas i pizzę, z minutnikami i kalkulatorem hydratacji. Ja ją zaprogramowałem, a zaprzyjaźniona projektantka UX ją zaprojektowała. Zaczęła się jako hobby, a znalazła użytkowników daleko poza Polską.',
+      'Współtworzyłem Just Bread, aplikację we Flutterze, która prowadzi domowych piekarzy krok po kroku przez chleb, zakwas i pizzę, z minutnikami i kalkulatorem hydratacji. Ja ją zaprogramowałem, a zaprzyjaźniona projektantka UX ją zaprojektowała. Od zera wiedzy o aplikacjach mobilnych do aplikacji w App Store i Google Play doszedłem w półtora miesiąca. Aplikacja zaczęła się jako hobby, a znalazła użytkowników daleko poza Polską.',
     link: 'Odwiedź justbread.app',
     statsLabel: 'Just Bread w liczbach',
     stats: [
@@ -149,9 +187,13 @@ export default {
     locationValue: 'Katowice. Zdalnie w całej Europie.',
     profiles: 'Profile',
   },
+  common: {
+    newTab: '(otwiera się w nowej karcie)',
+  },
   footer: {
     nip: 'NIP',
     regon: 'REGON',
     rights: 'Wszelkie prawa zastrzeżone.',
+    profiles: 'Profile',
   },
 }

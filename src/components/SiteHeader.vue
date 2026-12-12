@@ -10,6 +10,7 @@ const links = [
   { href: '#medtech', key: 'nav.medtech' },
   { href: '#services', key: 'nav.services' },
   { href: '#experience', key: 'nav.experience' },
+  { href: '#stack', key: 'nav.stack' },
   { href: '#contact', key: 'nav.contact' },
 ]
 
