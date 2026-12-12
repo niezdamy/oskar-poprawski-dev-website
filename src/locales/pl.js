@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Oskar Poprawski – inżynier DevOps dla startupów medycznych',
     description:
-      'Inżynier DevOps z Katowic, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring, PostHog i wdrażanie AI.',
+      'Inżynier DevOps z Katowic z ponad 11-letnim doświadczeniem w IT, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring, PostHog i wdrażanie AI.',
   },
   nav: {
     medtech: 'Medtech',
@@ -18,7 +18,7 @@ export default {
   hero: {
     headline: 'Infrastruktura w chmurze, która wdraża, skaluje się i działa.',
     intro:
-      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic. Specjalizuję się w pracy ze startupami medycznymi. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem.',
+      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic z ponad 11-letnim doświadczeniem w IT. Specjalizuję się w pracy ze startupami medycznymi. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem.',
     primaryCta: 'Napisz do mnie',
     secondaryCta: 'Zobacz usługi',
     pipelineLabel: 'Jak wygląda typowa współpraca',

@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Oskar Poprawski – DevOps Engineer for healthtech and medical startups',
     description:
-      'DevOps engineer from Katowice, Poland, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI adoption.',
+      'DevOps engineer from Katowice, Poland, with 11+ years in IT, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI adoption.',
   },
   nav: {
     medtech: 'Medtech',
@@ -18,7 +18,7 @@ export default {
   hero: {
     headline: 'Cloud infrastructure that ships, scales and stays up.',
     intro:
-      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice who specialises in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
+      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice with 11+ years in IT, and I specialise in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
     primaryCta: 'Write to me',
     secondaryCta: 'See services',
     pipelineLabel: 'How a typical engagement runs',
