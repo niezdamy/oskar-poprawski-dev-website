@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Oskar Poprawski – DevOps Engineer for healthtech and medical startups',
     description:
-      'DevOps engineer from Katowice, Poland, with 11+ years in IT, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI adoption.',
+      'DevOps engineer from Katowice, Poland, with 11+ years in IT, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI. Takes software projects end to end with AI tools such as Claude Code.',
   },
   nav: {
     medtech: 'Medtech',
@@ -18,7 +18,7 @@ export default {
   hero: {
     headline: 'Cloud infrastructure that ships, scales and stays up.',
     intro:
-      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice with 11+ years in IT, and I specialise in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
+      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice with 11+ years in IT, and I specialise in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product. I also take whole projects end to end, from architecture to production, building with AI tools such as Claude Code.",
     primaryCta: 'Write to me',
     secondaryCta: 'See services',
     pipelineLabel: 'How a typical engagement runs',
@@ -57,12 +57,12 @@ export default {
         text: 'Designing and migrating workloads on Google Cloud with sensible defaults for cost, security and growth.',
       },
       {
-        name: 'CI/CD and release automation',
-        text: 'Pipelines that build, test and deploy every change the same way, so releases stop being an event.',
+        name: 'Projects end to end, with AI',
+        text: 'I take a product from idea to production on my own: architecture, application code, infrastructure, deployment and monitoring. I build with Claude Code and other AI tools every day, so a small project moves at the pace of a team.',
       },
       {
-        name: 'Infrastructure as code',
-        text: 'Your environments described in version-controlled code, reviewed like any other change and easy to recreate.',
+        name: 'CI/CD and infrastructure as code',
+        text: 'Pipelines that build, test and deploy every change the same way, and environments described in version-controlled code that is easy to recreate.',
       },
       {
         name: 'Kubernetes and containers',
@@ -160,6 +160,7 @@ export default {
       { name: 'Code', items: ['C# and .NET', 'TypeScript and JavaScript', 'Angular and Vue', 'Flutter'] },
       { name: 'Data', items: ['SQL Server', 'MySQL', 'MongoDB', 'Redis', 'DynamoDB'] },
       { name: 'Product', items: ['PostHog', 'Figma'] },
+      { name: 'AI', items: ['Claude Code', 'Claude', 'AI in CI/CD pipelines'] },
     ],
     githubTitle: 'Code in the open',
     githubText: 'Side projects, experiments and the tools I try out live on my GitHub.',
