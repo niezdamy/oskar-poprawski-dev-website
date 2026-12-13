@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Oskar Poprawski – inżynier DevOps dla startupów medycznych',
     description:
-      'Inżynier DevOps z Katowic z ponad 11-letnim doświadczeniem w IT, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring, PostHog i wdrażanie AI.',
+      'Inżynier DevOps z Katowic z ponad 11-letnim doświadczeniem w IT, specjalizujący się w startupach medycznych i healthtech. Certyfikat Google Cloud. Kubernetes, CI/CD, infrastruktura jako kod, monitoring, PostHog i AI. Prowadzi projekty programistyczne od początku do końca z użyciem narzędzi AI, takich jak Claude Code.',
   },
   nav: {
     medtech: 'Medtech',
@@ -18,7 +18,7 @@ export default {
   hero: {
     headline: 'Infrastruktura w chmurze, która wdraża, skaluje się i działa.',
     intro:
-      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic z ponad 11-letnim doświadczeniem w IT. Specjalizuję się w pracy ze startupami medycznymi. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem.',
+      'Nazywam się Oskar Poprawski i jestem niezależnym inżynierem DevOps z Katowic z ponad 11-letnim doświadczeniem w IT. Specjalizuję się w pracy ze startupami medycznymi. Projektuję, automatyzuję i utrzymuję infrastrukturę w Google Cloud, żeby Twoi programiści mogli zajmować się produktem. Prowadzę też całe projekty od początku do końca, od architektury po produkcję, pracując z narzędziami AI, takimi jak Claude Code.',
     primaryCta: 'Napisz do mnie',
     secondaryCta: 'Zobacz usługi',
     pipelineLabel: 'Jak wygląda typowa współpraca',
@@ -57,12 +57,12 @@ export default {
         text: 'Projektowanie i migracja systemów do Google Cloud z rozsądnymi ustawieniami kosztów, bezpieczeństwa i skalowania.',
       },
       {
-        name: 'CI/CD i automatyzacja wydań',
-        text: 'Pipeline’y, które budują, testują i wdrażają każdą zmianę tak samo, więc wydanie przestaje być wydarzeniem.',
+        name: 'Projekty od początku do końca, z AI',
+        text: 'Prowadzę produkt samodzielnie od pomysłu do produkcji: architektura, kod aplikacji, infrastruktura, wdrożenie i monitoring. Na co dzień pracuję z Claude Code i innymi narzędziami AI, więc mały projekt idzie w tempie zespołu.',
       },
       {
-        name: 'Infrastruktura jako kod',
-        text: 'Środowiska opisane w kodzie pod kontrolą wersji, przeglądane jak każda inna zmiana i łatwe do odtworzenia.',
+        name: 'CI/CD i infrastruktura jako kod',
+        text: 'Pipeline’y, które budują, testują i wdrażają każdą zmianę tak samo, oraz środowiska opisane w kodzie pod kontrolą wersji, łatwe do odtworzenia.',
       },
       {
         name: 'Kubernetes i kontenery',
@@ -160,6 +160,7 @@ export default {
       { name: 'Kod', items: ['C# i .NET', 'TypeScript i JavaScript', 'Angular i Vue', 'Flutter'] },
       { name: 'Dane', items: ['SQL Server', 'MySQL', 'MongoDB', 'Redis', 'DynamoDB'] },
       { name: 'Produkt', items: ['PostHog', 'Figma'] },
+      { name: 'AI', items: ['Claude Code', 'Claude', 'AI w pipeline’ach CI/CD'] },
     ],
     githubTitle: 'Kod na widoku',
     githubText: 'Projekty poboczne, eksperymenty i narzędzia, które testuję, trzymam na GitHubie.',

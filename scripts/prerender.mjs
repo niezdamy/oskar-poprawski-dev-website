@@ -2,11 +2,13 @@
 //   dist/index.html     English (canonical, x-default)
 //   dist/pl/index.html  Polish
 //   dist/sitemap.xml
+//   dist/llms.txt       Markdown summary for language models
 // Then removes the SSR bundle.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { company } from '../src/config/company.js'
+import { llmsTxt, structuredData } from './agent-files.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
@@ -43,6 +45,8 @@ function headTags(page, meta) {
     `<meta property="og:locale" content="${page.ogLocale}" />`,
     ...others,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<link rel="alternate" type="text/markdown" href="${site}llms.txt" title="Summary for AI agents" />`,
+    `<script type="application/ld+json">\n${structuredData(page.locale, page.url)}\n    </script>`,
   ].join('\n    ')
 }
 
@@ -87,5 +91,8 @@ ${urls}
 </urlset>
 `,
 )
+
+await writeFile(resolve(dist, 'llms.txt'), llmsTxt())
+console.log('Wrote llms.txt')
 
 await rm(ssrDir, { recursive: true, force: true })
