@@ -585,6 +585,76 @@ a {
   color: var(--steel);
 }
 
+/* Linked facts: the name is the link, underlined at rest */
+
+.facts__link {
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  /* Extends the hit area to 44px without moving the text */
+  padding: 10px 0;
+  margin: -10px 0;
+}
+
+/* Stack: ruled columns of plain text, no badges */
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.stack__group {
+  padding-top: 20px;
+  border-top: 2px solid var(--scrub);
+}
+
+.stack__name {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.stack__items {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: var(--text-h3);
+  font-stretch: var(--semi);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.github-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 72px;
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.github-callout__title {
+  font-size: var(--text-h3);
+  font-stretch: var(--semi);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.github-callout__text {
+  max-width: 44ch;
+  margin-top: 4px;
+  color: var(--steel);
+}
+
 /* Just Bread: the side project, with its own numbers */
 
 .btn--outline {
@@ -731,6 +801,22 @@ a {
   gap: 16px 32px;
 }
 
+.site-footer__links {
+  display: flex;
+  gap: 24px;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  text-underline-offset: 4px;
+}
+
+.site-footer__inner {
+  align-items: center;
+}
+
 .site-footer__legal {
   display: flex;
   flex-wrap: wrap;
@@ -758,6 +844,14 @@ a {
     border-color: var(--scrub);
   }
 
+  .facts__link:hover {
+    text-decoration-color: var(--scrub);
+  }
+
+  .site-footer__links a:hover {
+    color: var(--on-scrub);
+  }
+
   .contact__email:hover::after {
     transform: scaleY(2);
   }
@@ -770,7 +864,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .justbread__stats {
+  .justbread__stats,
+  .stack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -855,6 +950,14 @@ a {
   .timeline__entry {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .stack__items {
+    font-size: var(--text-body);
+  }
+
+  .github-callout {
+    padding: 24px;
   }
 }
 

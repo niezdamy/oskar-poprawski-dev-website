@@ -2,12 +2,13 @@ export default {
   meta: {
     title: 'Oskar Poprawski – DevOps Engineer for healthtech and medical startups',
     description:
-      'DevOps engineer from Katowice, Poland, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI adoption.',
+      'DevOps engineer from Katowice, Poland, with 11+ years in IT, working with healthtech and medical startups. Google Cloud certified. Kubernetes, CI/CD, infrastructure as code, observability, PostHog and AI adoption.',
   },
   nav: {
     medtech: 'Medtech',
     services: 'Services',
     experience: 'Experience',
+    stack: 'Stack',
     contact: 'Contact',
     language: 'Language',
     main: 'Main navigation',
@@ -17,7 +18,7 @@ export default {
   hero: {
     headline: 'Cloud infrastructure that ships, scales and stays up.',
     intro:
-      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice who specialises in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
+      "I'm Oskar Poprawski, an independent DevOps engineer from Katowice with 11+ years in IT, and I specialise in medical and healthtech startups. I design, automate and look after cloud infrastructure on Google Cloud, so your developers can spend their time on the product.",
     primaryCta: 'Write to me',
     secondaryCta: 'See services',
     pipelineLabel: 'How a typical engagement runs',
@@ -116,21 +117,58 @@ export default {
     ],
     credentialsTitle: 'Certification',
     credentials: [
-      { name: 'Google Cloud Certified Professional Cloud DevOps Engineer', detail: 'Issued 2024' },
-      { name: 'Google Cloud skill badges', detail: '9 badges, 52 hands-on labs' },
+      {
+        name: 'Google Cloud Certified Professional Cloud DevOps Engineer',
+        detail: 'Passed December 2024. Verify on Credly.',
+        url: 'https://www.credly.com/badges/94f7bad6-7b33-4721-a388-5e7e08212770',
+      },
+      {
+        name: 'Google Cloud skill badges',
+        detail: '9 badges, 52 hands-on labs. See the Skills Boost profile.',
+        url: 'https://www.cloudskillsboost.google/public_profiles/1bd9a13d-7de0-486e-9153-8fb0ddc03512',
+      },
+    ],
+    awardsTitle: 'Recognition',
+    awards: [
+      {
+        name: 'First place, with my team',
+        detail: 'Hackathon Open Data 2019, organised by the Polish government and NASK',
+      },
     ],
     talksTitle: 'Talks',
     talks: [
-      { name: 'Cloud thinking: how the public cloud changes the way developers work', detail: 'ING Tech Poland meetup, Katowice' },
+      { name: 'How developers can work better with the business', detail: 'CodeBB meetup, 2021' },
+      { name: 'Cloud thinking: how the public cloud changes the way developers work', detail: 'MeeTech meetup, ING Tech Poland, Katowice, 2019' },
       { name: 'Voice interfaces', detail: 'Santa Cloud 5 charity meetup, Women in Technology Poland, 2019' },
     ],
-    awardsTitle: 'Recognition',
-    awards: [{ name: 'Winning team', detail: 'Open data hackathon' }],
+    communityTitle: 'Teaching and community',
+    community: [
+      { name: 'Mentor at the HackOne hackathon', detail: 'On behalf of ING Tech Poland, 2019' },
+      { name: 'Co-organiser of the Cloudyna conference', detail: 'With the Gruba.IT community, 2019' },
+      { name: '.NET instructor, Corporate Readiness Certificate', detail: 'Developer’s Journey path for students, 2018 and 2019' },
+      { name: 'Internal C# and .NET training', detail: 'Instructor at ING Tech Poland, 2018' },
+    ],
+  },
+  stack: {
+    title: 'Tools I work with',
+    intro:
+      'I started as a full-stack .NET developer, so I read your application code, not only your Terraform. I believe software is only good when you understand the business value behind it.',
+    groupsLabel: 'Technologies by area',
+    groups: [
+      { name: 'Cloud', items: ['Google Cloud (main platform)', 'AWS', 'Azure'] },
+      { name: 'Delivery', items: ['Terraform', 'Docker', 'Kubernetes', 'CI/CD pipelines'] },
+      { name: 'Code', items: ['C# and .NET', 'TypeScript and JavaScript', 'Angular and Vue', 'Flutter'] },
+      { name: 'Data', items: ['SQL Server', 'MySQL', 'MongoDB', 'Redis', 'DynamoDB'] },
+      { name: 'Product', items: ['PostHog', 'Figma'] },
+    ],
+    githubTitle: 'Code in the open',
+    githubText: 'Side projects, experiments and the tools I try out live on my GitHub.',
+    githubLink: 'See my GitHub',
   },
   justBread: {
     title: 'Just Bread',
     intro:
-      'I co-created Just Bread, a Flutter app that guides home bakers step by step through bread, sourdough and pizza, with timers and a hydration calculator. I built the app; a UX designer friend designed it. It started as a hobby project and found an audience far beyond Poland.',
+      'I co-created Just Bread, a Flutter app that guides home bakers step by step through bread, sourdough and pizza, with timers and a hydration calculator. I built the app; a UX designer friend designed it. I went from zero mobile experience to an app live in the App Store and Google Play in six weeks. The app started as a hobby project and found an audience far beyond Poland.',
     link: 'Visit justbread.app',
     statsLabel: 'Just Bread in numbers',
     stats: [
@@ -149,9 +187,13 @@ export default {
     locationValue: 'Katowice, Poland. Remote across Europe.',
     profiles: 'Profiles',
   },
+  common: {
+    newTab: '(opens in a new tab)',
+  },
   footer: {
     nip: 'Tax ID (NIP)',
     regon: 'REGON',
     rights: 'All rights reserved.',
+    profiles: 'Profiles',
   },
 }

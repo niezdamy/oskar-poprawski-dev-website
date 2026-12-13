@@ -2,6 +2,14 @@
 import { useI18n } from 'vue-i18n'
 
 const { t, tm, rt } = useI18n()
+
+// Four fact blocks below the timeline, two by two on wide screens.
+const factGroups = [
+  { title: 'credentialsTitle', list: 'credentials' },
+  { title: 'awardsTitle', list: 'awards' },
+  { title: 'talksTitle', list: 'talks' },
+  { title: 'communityTitle', list: 'community' },
+]
 </script>
 
 <template>
@@ -22,29 +30,14 @@ const { t, tm, rt } = useI18n()
         </ol>
 
         <div class="facts">
-          <div>
-            <h3 class="facts__title">{{ t('experience.credentialsTitle') }}</h3>
+          <div v-for="group in factGroups" :key="group.list">
+            <h3 class="facts__title">{{ t(`experience.${group.title}`) }}</h3>
             <ul class="facts__list">
-              <li v-for="(item, index) in tm('experience.credentials')" :key="index">
-                <strong>{{ rt(item.name) }}</strong>
-                <span>{{ rt(item.detail) }}</span>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="facts__title">{{ t('experience.talksTitle') }}</h3>
-            <ul class="facts__list">
-              <li v-for="(item, index) in tm('experience.talks')" :key="index">
-                <strong>{{ rt(item.name) }}</strong>
-                <span>{{ rt(item.detail) }}</span>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="facts__title">{{ t('experience.awardsTitle') }}</h3>
-            <ul class="facts__list">
-              <li v-for="(item, index) in tm('experience.awards')" :key="index">
-                <strong>{{ rt(item.name) }}</strong>
+              <li v-for="(item, index) in tm(`experience.${group.list}`)" :key="index">
+                <a v-if="item.url" class="facts__link" :href="rt(item.url)" target="_blank" rel="noopener">
+                  {{ rt(item.name) }}<span class="visually-hidden"> {{ t('common.newTab') }}</span>
+                </a>
+                <strong v-else>{{ rt(item.name) }}</strong>
                 <span>{{ rt(item.detail) }}</span>
               </li>
             </ul>

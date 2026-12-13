@@ -15,6 +15,10 @@ const year = new Date().getFullYear()
         <span v-if="company.nip">{{ t('footer.nip') }}: {{ company.nip }}</span>
         <span v-if="company.regon">{{ t('footer.regon') }}: {{ company.regon }}</span>
       </div>
+      <nav class="site-footer__links" :aria-label="t('footer.profiles')">
+        <a :href="company.linkedin" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
+        <a :href="company.github" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
+      </nav>
       <span>© {{ year }} {{ company.name }}. {{ t('footer.rights') }}</span>
     </div>
   </footer>
