@@ -47,6 +47,25 @@ and AI tools that don't run JavaScript therefore see the full content. The publi
   If Cloudflare proxies the domain, check that its AI-bot blocking and managed robots.txt are switched off,
   otherwise they override this file.
 
+## Analytics
+
+PostHog and Google Analytics 4 are wired in `src/analytics.js` and switched on at build time by these
+variables (each one off when empty):
+
+| Build variable | GitHub Actions variable | Value |
+| --- | --- | --- |
+| `VITE_POSTHOG_KEY` | `POSTHOG_KEY` | PostHog project API key (`phc_...`) |
+| `VITE_POSTHOG_HOST` | `POSTHOG_HOST` | Optional, defaults to `https://eu.i.posthog.com` |
+| `VITE_GA_MEASUREMENT_ID` | `GA_MEASUREMENT_ID` | GA4 measurement ID (`G-...`) |
+
+Set them in Settings → Secrets and variables → Actions → **Variables**; the deploy workflow passes them to the build.
+Locally, put them in `.env.local`.
+
+A consent banner asks before anything is stored. Until the visitor accepts (and after they decline), PostHog runs
+in cookieless mode and GA4 is not loaded. Cookieless events are only kept if cookieless mode is switched on in the
+PostHog project settings. Accepting turns on PostHog's normal persistence and session replay and loads GA4.
+The footer's cookie settings link opens the banner again.
+
 ## Local development
 
 ```bash

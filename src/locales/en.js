@@ -191,6 +191,13 @@ export default {
   common: {
     newTab: '(opens in a new tab)',
   },
+  consent: {
+    label: 'Analytics consent',
+    text: 'I use PostHog and Google Analytics to see how visitors use this site. With your consent they set cookies. Without it, PostHog counts visits anonymously with no cookies, and Google Analytics doesn’t load.',
+    accept: 'Accept cookies',
+    decline: 'Decline cookies',
+    settings: 'Change cookie settings',
+  },
   footer: {
     nip: 'Tax ID (NIP)',
     regon: 'REGON',

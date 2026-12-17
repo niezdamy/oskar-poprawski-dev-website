@@ -823,6 +823,86 @@ a {
   gap: 4px 24px;
 }
 
+.site-footer__consent {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Consent banner: a dark band pinned to the bottom, never a modal */
+
+.consent {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  padding: 24px 0;
+  background: var(--scrub-deep);
+  color: var(--on-scrub);
+  border-top: 1px solid var(--scrub-rule);
+}
+
+.consent :focus-visible {
+  outline-color: var(--signal);
+}
+
+.consent__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.consent__text {
+  flex: 1 1 40ch;
+  max-width: 72ch;
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--on-scrub-muted);
+}
+
+.consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.consent__btn {
+  min-height: var(--hit);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consent__btn.btn--quiet {
+  background: none;
+}
+
+@media (max-width: 599px) {
+  .consent {
+    padding: 16px 0;
+  }
+
+  .consent__actions,
+  .consent__btn {
+    flex: 1 1 auto;
+  }
+
+  .consent__btn {
+    justify-content: center;
+  }
+}
+
 /* Hover extras only where hover exists */
 
 @media (hover: hover) {
@@ -848,8 +928,13 @@ a {
     text-decoration-color: var(--scrub);
   }
 
-  .site-footer__links a:hover {
+  .site-footer__links a:hover,
+  .site-footer__consent:hover {
     color: var(--on-scrub);
+  }
+
+  .consent .btn--quiet:hover {
+    border-color: var(--on-scrub-muted);
   }
 
   .contact__email:hover::after {

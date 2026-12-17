@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { company } from '../config/company.js'
+import { analyticsEnabled, reopenConsent } from '../analytics.js'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
@@ -19,6 +20,9 @@ const year = new Date().getFullYear()
         <a :href="company.linkedin" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
         <a :href="company.github" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
       </nav>
+      <button v-if="analyticsEnabled" type="button" class="site-footer__consent" @click="reopenConsent">
+        {{ t('consent.settings') }}
+      </button>
       <span>© {{ year }} {{ company.name }}. {{ t('footer.rights') }}</span>
     </div>
   </footer>
