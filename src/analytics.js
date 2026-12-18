@@ -109,6 +109,16 @@ export function setConsent(value) {
   }
 }
 
+// Sends a custom event. Does nothing until PostHog has loaded, or when it isn't configured.
+export function track(event, properties) {
+  posthog?.capture(event, properties)
+}
+
+// Reports an uncaught error to PostHog error tracking.
+export function trackException(error, properties) {
+  posthog?.captureException(error, properties)
+}
+
 // Shows the banner again from the footer link.
 export function reopenConsent() {
   consent.value = 'pending'

@@ -59,7 +59,10 @@ variables (each one off when empty):
 | `VITE_GA_MEASUREMENT_ID` | `GA_MEASUREMENT_ID` | GA4 measurement ID (`G-...`) |
 
 Set them in Settings → Secrets and variables → Actions → **Variables**; the deploy workflow passes them to the build.
-Locally, put them in `.env.local`.
+Locally, copy `.env.example` to `.env.local`.
+
+Custom events (`track()` in `src/analytics.js`): `hero_cta_clicked`, `contact_email_clicked`, `contact_phone_clicked`,
+`profile_link_clicked`, `language_changed`. Uncaught Vue errors go to PostHog error tracking.
 
 A consent banner asks before anything is stored. Until the visitor accepts (and after they decline), PostHog runs
 in cookieless mode and GA4 is not loaded. Cookieless events are only kept if cookieless mode is switched on in the
