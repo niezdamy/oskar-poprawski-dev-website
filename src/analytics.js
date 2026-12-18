@@ -1,7 +1,7 @@
 // PostHog and Google Analytics 4, behind a consent choice.
 //
 // Both are configured at build time and stay off when their variable is empty:
-//   VITE_POSTHOG_KEY        PostHog project API key (phc_...)
+//   VITE_POSTHOG_KEY        PostHog project token (phc_...); VITE_POSTHOG_PROJECT_TOKEN also works
 //   VITE_POSTHOG_HOST       PostHog ingestion host, EU cloud by default
 //   VITE_GA_MEASUREMENT_ID  GA4 measurement ID (G-...)
 //
@@ -11,7 +11,7 @@
 // persistence with session replay and loads GA4.
 import { ref } from 'vue'
 
-const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || ''
+const POSTHOG_KEY = (import.meta.env.VITE_POSTHOG_KEY || import.meta.env.VITE_POSTHOG_PROJECT_TOKEN || '').trim()
 const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com'
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || ''
 
@@ -50,6 +50,11 @@ async function startPostHog(initial) {
     person_profiles: 'identified_only',
     cookieless_mode: 'on_reject',
     opt_out_capturing_by_default: true,
+    // PostHog Logs: only lines sent through log() below are exported, never the console.
+    logs: {
+      serviceName: 'oskar-poprawski-dev-website',
+      environment: import.meta.env.MODE,
+    },
   })
   if (initial === 'granted') client.opt_in_capturing()
   posthog = client
@@ -117,6 +122,11 @@ export function track(event, properties) {
 // Reports an uncaught error to PostHog error tracking.
 export function trackException(error, properties) {
   posthog?.captureException(error, properties)
+}
+
+// Sends a structured log line to PostHog Logs. Keep attributes free of personal data.
+export function log(level, body, attributes) {
+  posthog?.logger[level](body, attributes)
 }
 
 // Shows the banner again from the footer link.
