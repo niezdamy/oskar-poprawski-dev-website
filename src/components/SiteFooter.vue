@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { company } from '../config/company.js'
+import { track } from '../analytics.js'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
@@ -16,8 +17,8 @@ const year = new Date().getFullYear()
         <span v-if="company.regon">{{ t('footer.regon') }}: {{ company.regon }}</span>
       </div>
       <nav class="site-footer__links" :aria-label="t('footer.profiles')">
-        <a :href="company.linkedin" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
-        <a :href="company.github" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
+        <a :href="company.linkedin" target="_blank" rel="noopener" @click="track('profile_link_clicked', { platform: 'linkedin', location: 'footer' })">LinkedIn<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
+        <a :href="company.github" target="_blank" rel="noopener" @click="track('profile_link_clicked', { platform: 'github', location: 'footer' })">GitHub<span class="visually-hidden"> {{ t('common.newTab') }}</span></a>
       </nav>
       <span>© {{ year }} {{ company.name }}. {{ t('footer.rights') }}</span>
     </div>

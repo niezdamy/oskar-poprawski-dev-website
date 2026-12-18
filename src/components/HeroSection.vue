@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { company } from '../config/company.js'
+import { track } from '../analytics.js'
 
 const { t, tm, rt } = useI18n()
 
@@ -39,8 +40,8 @@ const viewBox = computed(() => `0 0 ${stages.value.length * SEGMENT} 100`)
       <h1 class="hero__headline">{{ t('hero.headline') }}</h1>
       <p class="hero__intro">{{ t('hero.intro') }}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" :href="`mailto:${company.email}`">{{ t('hero.primaryCta') }}</a>
-        <a class="btn btn--quiet" href="#services">{{ t('hero.secondaryCta') }}</a>
+        <a class="btn btn--primary" :href="`mailto:${company.email}`" @click="track('hero_cta_clicked', { cta: 'contact_email' })">{{ t('hero.primaryCta') }}</a>
+        <a class="btn btn--quiet" href="#services" @click="track('hero_cta_clicked', { cta: 'view_services' })">{{ t('hero.secondaryCta') }}</a>
       </div>
     </div>
 

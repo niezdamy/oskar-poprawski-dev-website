@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { SUPPORTED_LOCALES, rememberLocale, syncLocalePath } from '../i18n.js'
 import { company } from '../config/company.js'
+import { log, track } from '../analytics.js'
 
 const { t, locale } = useI18n()
 
@@ -41,6 +42,11 @@ onMounted(() => document.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 function setLocale(next) {
+  const previous = locale.value
+  if (previous !== next) {
+    track('language_changed', { from_locale: previous, to_locale: next })
+    log('info', 'language_changed', { from_locale: previous, to_locale: next })
+  }
   locale.value = next
   rememberLocale(next)
   syncLocalePath(next)
