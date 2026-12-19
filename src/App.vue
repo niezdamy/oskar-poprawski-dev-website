@@ -10,6 +10,7 @@ import JustBreadSection from './components/JustBreadSection.vue'
 import StackSection from './components/StackSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import ConsentBanner from './components/ConsentBanner.vue'
 
 const { t, locale } = useI18n()
 
@@ -35,4 +36,5 @@ watchEffect(() => {
     <ContactSection />
   </main>
   <SiteFooter />
+  <ConsentBanner />
 </template>

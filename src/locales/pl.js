@@ -191,6 +191,13 @@ export default {
   common: {
     newTab: '(otwiera się w nowej karcie)',
   },
+  consent: {
+    label: 'Zgoda na analitykę',
+    text: 'Korzystam z PostHoga i Google Analytics, żeby wiedzieć, jak odwiedzający używają tej strony. Za Twoją zgodą zapiszą pliki cookie. Bez niej PostHog liczy wizyty anonimowo, bez cookies, a Google Analytics się nie wczytuje.',
+    accept: 'Akceptuj cookies',
+    decline: 'Odrzuć cookies',
+    settings: 'Zmień ustawienia cookies',
+  },
   footer: {
     nip: 'NIP',
     regon: 'REGON',

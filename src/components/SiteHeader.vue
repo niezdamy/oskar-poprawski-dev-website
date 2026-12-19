@@ -42,10 +42,10 @@ onMounted(() => document.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 function setLocale(next) {
-  const previous = locale.value
-  if (previous !== next) {
-    track('language_changed', { from_locale: previous, to_locale: next })
-    log('info', 'language_changed', { from_locale: previous, to_locale: next })
+  if (locale.value !== next) {
+    const change = { from_locale: locale.value, to_locale: next }
+    track('language_changed', change)
+    log('info', 'language_changed', change)
   }
   locale.value = next
   rememberLocale(next)
